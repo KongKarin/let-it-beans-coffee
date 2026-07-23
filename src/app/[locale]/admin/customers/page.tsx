@@ -133,7 +133,7 @@ export default async function AdminCustomersPage({
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-100">
-                  {customers.map((customer) => {
+                  {customers.map((customer: any) => {
                     const formattedDate = new Date(customer.createdAt).toLocaleDateString(locale, {
                       day: "2-digit", month: "short", year: "numeric",
                     });
