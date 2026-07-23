@@ -21,8 +21,9 @@ export default function CartPage() {
     }
   }, [status, fetchCart]);
 
+  const validItems = items.filter((item) => item.variant);
   const total = calculateTotal(
-    items.map((item) => {
+    validItems.map((item) => {
       return { price: item.variant.price, quantity: item.quantity };
     })
   );
@@ -58,7 +59,7 @@ export default function CartPage() {
     <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
       <h1 className="text-3xl font-bold text-[var(--color-ink)] mb-8 tracking-tight">{t("title")}</h1>
 
-      {items.length === 0 ? (
+      {validItems.length === 0 ? (
         <div className="text-center py-12">
           <p className="text-slate-500 mb-6">{t("empty")}</p>
           <Link
@@ -70,7 +71,7 @@ export default function CartPage() {
         </div>
       ) : (
         <div className="flex flex-col gap-6 w-full max-w-4xl mx-auto">
-          {items.map((item) => (
+          {validItems.map((item) => (
             <CartItemRow
               key={item.id}
               itemId={item.id}
