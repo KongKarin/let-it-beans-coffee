@@ -108,5 +108,31 @@ export function uploadProductImageBuffer(buffer: Buffer): Promise<string> {
   });
 }
 
+export async function cleanupDemoMedia(): Promise<{ slipsCount: number; avatarsCount: number }> {
+  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+    throw new Error("Cloudinary configuration environment variables are missing");
+  }
+
+  let slipsCount = 0;
+  let avatarsCount = 0;
+
+  try {
+    const slipsResult = await cloudinary.api.delete_resources_by_prefix("let-it-beans-slips/");
+    slipsCount = Object.keys(slipsResult?.deleted || {}).length;
+  } catch (err) {
+    console.warn("Cloudinary slips cleanup warning:", err);
+  }
+
+  try {
+    const avatarsResult = await cloudinary.api.delete_resources_by_prefix("let-it-beans-avatars/");
+    avatarsCount = Object.keys(avatarsResult?.deleted || {}).length;
+  } catch (err) {
+    console.warn("Cloudinary avatars cleanup warning:", err);
+  }
+
+  return { slipsCount, avatarsCount };
+}
+
 export { cloudinary };
+
 

@@ -122,16 +122,38 @@ async function main() {
   }
 
   // Seed Initial Admin User dynamically from Environment Variables
-  const adminEmail = process.env.INITIAL_ADMIN_EMAIL || 'admin@example.com';
-  const adminPassword = process.env.INITIAL_ADMIN_PASSWORD || '123456789';
+  const password = '123456789';
+  const hashedPassword = bcrypt.hashSync(password, 10);
 
-  console.log(`Seeding initial admin account (${adminEmail})...`);
-  const hashedPassword = bcrypt.hashSync(adminPassword, 10);
-
+  // Seed Demo Admin User (Read-Only) for Portfolio Showcase
+  const demoAdminEmail = 'demo-admin@letitbeans.com';
+  console.log(`Seeding demo admin account (${demoAdminEmail})...`);
   await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: { password: hashedPassword, role: 'admin' },
-    create: { email: adminEmail, name: 'Admin User', password: hashedPassword, role: 'admin' },
+    where: { email: demoAdminEmail },
+    update: { password: hashedPassword, role: 'admin_readonly' },
+    create: { email: demoAdminEmail, name: 'Demo Admin (Read-Only)', password: hashedPassword, role: 'admin_readonly', avatarUrl: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=50&h=50&auto=format&fit=crop" },
+  });
+
+  // Seed Demo Customer User for Portfolio Showcase
+  const demoCustomerEmail = 'demo-customer@letitbeans.com';
+  console.log(`Seeding demo customer account (${demoCustomerEmail})...`);
+  await prisma.user.upsert({
+    where: { email: demoCustomerEmail },
+    update: { password: hashedPassword, role: 'user' },
+    create: {
+      email: demoCustomerEmail,
+      name: 'Demo Customer',
+      password: hashedPassword,
+      role: 'user',
+      avatarUrl: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?q=80&w=50&h=50&auto=format&fit=crop",
+      recipientName: 'Karin N.',
+      phone: '0812345678',
+      street: '123 Coffee Roasters Way',
+      city: 'Bangkok',
+      state: 'Bangkok',
+      country: 'Thailand',
+      zip: '10110',
+    },
   });
 
   console.log(`Seeding finished successfully.`);

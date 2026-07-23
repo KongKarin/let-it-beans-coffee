@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
 
-    if (!session || session.user.role !== "admin") {
+    if (!session || !["admin", "admin_readonly"].includes(session.user.role)) {
       return new Response("Unauthorized", { status: 401 });
     }
 

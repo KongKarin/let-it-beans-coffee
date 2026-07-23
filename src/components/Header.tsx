@@ -87,7 +87,7 @@ export default function Header() {
               >
                 My Orders
               </Link>
-              {session?.user?.role === 'admin' && (
+              {(session?.user?.role === 'admin' || session?.user?.role === 'admin_readonly') && (
                 <Link
                   href="/admin/orders"
                   className="text-sm font-medium transition-colors hover:text-[var(--color-ink)]"
@@ -274,7 +274,7 @@ export default function Header() {
                       >
                         My Orders
                       </Link>
-                      {session?.user?.role === 'admin' && (
+                      {(session?.user?.role === 'admin' || session?.user?.role === 'admin_readonly') && (
                         <Link
                           href="/admin/orders"
                           onClick={() => setMobileMenuOpen(false)}

@@ -258,21 +258,23 @@ export default function ProfilePage() {
         </form>
 
         {/* ── Danger Zone ──────────────────────────────────────── */}
-        <div className="mt-12 card p-6 border-red-200 bg-red-50/30">
-          <h2 className="font-bold text-lg mb-2 text-red-600" style={{ fontFamily: "var(--font-heading)" }}>
-            {t("dangerZone")}
-          </h2>
-          <p className="text-sm text-gray-600 mb-4">
-            {t("dangerZoneDesc")}
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowDeleteModal(true)}
-            className="px-4 py-2 bg-white text-red-600 border border-red-200 rounded-lg text-sm font-medium hover:bg-red-50 transition-colors"
-          >
-            {t("deleteAccount")}
-          </button>
-        </div>
+        {session?.user?.role !== "admin_readonly" && (
+          <div className="mt-12 card p-6 border-red-200 bg-red-50/30">
+            <h2 className="font-bold text-lg mb-2 text-red-600" style={{ fontFamily: "var(--font-heading)" }}>
+              {t("dangerZone")}
+            </h2>
+            <p className="text-sm text-gray-600 mb-4">
+              {t("dangerZoneDesc")}
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowDeleteModal(true)}
+              className="px-4 py-2 bg-white text-red-600 border border-red-200 rounded-lg text-sm font-medium hover:bg-red-50 transition-colors"
+            >
+              {t("deleteAccount")}
+            </button>
+          </div>
+        )}
 
       </div>
 

@@ -1,9 +1,9 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import prisma from "@/lib/prisma";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/routing";
+import { Link, redirect } from "@/i18n/routing";
 import Image from "next/image";
 import { setRequestLocale } from 'next-intl/server';
 
@@ -17,7 +17,7 @@ export default async function OrderDetailPage({
 
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
-    redirect(`/${locale}/login`);
+    redirect({ href: "/login", locale });
   }
 
   const order = await prisma.order.findUnique({
@@ -39,7 +39,7 @@ export default async function OrderDetailPage({
   });
 
   // Verify order exists and belongs to the authenticated user
-  if (!order || order.userId !== session.user.id) {
+  if (!order || order.userId !== session?.user?.id) {
     notFound();
   }
 

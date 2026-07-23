@@ -35,7 +35,8 @@
 - **URL**: `POST /api/user/avatar`
 - **Access**: User (Authenticated)
 - **Content-Type**: `multipart/form-data`
-- **Description**: Uploads avatar image to Cloudinary folder `let-it-beans-avatars/` with automatic cleanup of old avatar.
+- **Payload**: `FormData` containing `file`
+- **Description**: Uploads avatar image to Cloudinary folder `let-it-beans-avatars/` with automatic cleanup of old avatar. Validates file size (max 5MB) and type (JPEG, PNG, WebP) to prevent DoS.
 
 ### 4. Account Anonymization (Delete Account)
 - **URL**: `DELETE /api/user/account`
@@ -98,4 +99,9 @@
 - **URL**: `POST /api/cron/release-reservations`
 - **Access**: Cron Service (`Authorization: Bearer <CRON_SECRET>`)
 - **Description**: Periodic job to find orders stuck in `pending_payment` or `pending_verification` for over 1 hour, mark them as `cancelled_timeout`, and release `reserved` stock back to `inventory`.
+
+### 12. Cron: Reset Demo
+- **URL**: `GET|POST /api/cron/reset-demo`
+- **Access**: Cron Service (`Authorization: Bearer <CRON_SECRET>`)
+- **Description**: Periodic job to reset the demo showcase environment. This cleans up all uploaded media in Cloudinary and reseeds the database to its pristine demo state.
 

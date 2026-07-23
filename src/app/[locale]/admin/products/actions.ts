@@ -8,13 +8,22 @@ import { uploadProductImageBuffer } from "@/lib/cloudinary";
 
 async function verifyAdmin() {
   const session = await getServerSession(authOptions);
-  if (!session || session.user.role !== "admin") {
+  if (!session || !["admin", "admin_readonly"].includes(session.user.role)) {
     throw new Error("Unauthorized");
   }
+  return session;
+}
+
+async function verifyAdminWrite() {
+  const session = await verifyAdmin();
+  if (session.user.role === "admin_readonly") {
+    throw new Error("Demo Mode: Data mutation is disabled in read-only showcase mode.");
+  }
+  return session;
 }
 
 export async function createProduct(formData: FormData) {
-  await verifyAdmin();
+  await verifyAdminWrite();
 
   const name_en = formData.get("name_en") as string;
   const name_th = formData.get("name_th") as string;
@@ -89,7 +98,7 @@ export async function createProduct(formData: FormData) {
 }
 
 export async function updateProduct(id: string, formData: FormData) {
-  await verifyAdmin();
+  await verifyAdminWrite();
 
   const name_en = formData.get("name_en") as string;
   const name_th = formData.get("name_th") as string;
@@ -181,7 +190,7 @@ export async function updateProduct(id: string, formData: FormData) {
 }
 
 export async function deleteProduct(id: string) {
-  await verifyAdmin();
+  await verifyAdminWrite();
 
   // Soft delete
   await prisma.product.update({

@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
@@ -27,6 +26,26 @@ export default function LoginForm() {
       setError(t("invalidCredentials"));
     } else {
       router.push("/");
+      router.refresh();
+    }
+  };
+
+  const handleQuickLogin = async (loginEmail: string) => {
+    setError("");
+    const res = await signIn("credentials", {
+      redirect: false,
+      email: loginEmail,
+      password: "123456789",
+    });
+
+    if (res?.error) {
+      setError(t("invalidCredentials"));
+    } else {
+      if (loginEmail === "demo-admin@letitbeans.com") {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/");
+      }
       router.refresh();
     }
   };
@@ -99,8 +118,32 @@ export default function LoginForm() {
           {t("signIn")}
         </button>
       </form>
+      
       <div className="mt-4 text-center text-xs text-white/70">
         {t("noAccount")} <Link href="/signup" className="text-white hover:underline ml-1">{t("createAccount")}</Link>
+      </div>
+
+      {/* Quick Showcase Demo Logins */}
+      <div className="mt-6 pt-5 border-t border-white/20">
+        <p className="text-[11px] text-center text-white/80 font-semibold mb-2.5 uppercase tracking-wider">
+          🚀 Portfolio Demo Quick Login
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => handleQuickLogin("demo-admin@letitbeans.com")}
+            className="w-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 text-xs py-2.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1"
+          >
+            {t("demoAdminBtn")}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickLogin("demo-customer@letitbeans.com")}
+            className="w-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 text-xs py-2.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1"
+          >
+            {t("demoCustomerBtn")}
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { Link, usePathname } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { useSession } from "next-auth/react";
 
 const OrdersIcon = () => (
   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -26,6 +27,9 @@ const DashboardIcon = () => (
 
 export default function AdminNavigation() {
   const pathname = usePathname();
+  const t = useTranslations("Admin");
+  const { data: session } = useSession();
+  const isReadOnly = session?.user?.role === "admin_readonly";
 
   const navItems = [
     { name: "Orders", href: "/admin/orders", icon: OrdersIcon },
@@ -35,28 +39,44 @@ export default function AdminNavigation() {
   ];
 
   return (
-    <div className="flex gap-4 mb-8 pb-4" style={{ borderBottom: "1px solid var(--color-sand)" }}>
-      {navItems.map((item) => {
-        // Exact match or sub-path match
-        const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
-        const Icon = item.icon;
-        
-        return (
-          <Link
-            key={item.name}
-            href={item.href as any}
-            className={`text-sm font-semibold transition-opacity flex items-center gap-1.5 ${isActive ? "" : "hover:opacity-80"}`}
-            style={{
-              color: isActive ? "var(--color-terracotta)" : "var(--color-muted)",
-              fontFamily: "var(--font-heading)",
-              borderBottom: isActive ? "2px solid var(--color-terracotta)" : "none",
-              paddingBottom: isActive ? "6px" : "0",
-            }}
-          >
-            <Icon /> {item.name}
-          </Link>
-        );
-      })}
+    <div className="mb-8">
+      {isReadOnly && (
+        <div className="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-3 shadow-sm">
+          <div className="text-xl">🔒</div>
+          <div>
+            <h4 className="font-semibold text-amber-900 text-sm">
+              {t("demoBannerTitle")}
+            </h4>
+            <p className="text-xs text-amber-800 mt-0.5">
+              {t("demoBannerDesc")}
+            </p>
+          </div>
+        </div>
+      )}
+      <div className="flex gap-4 pb-4" style={{ borderBottom: "1px solid var(--color-sand)" }}>
+        {navItems.map((item) => {
+          // Exact match or sub-path match
+          const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const Icon = item.icon;
+          
+          return (
+            <Link
+              key={item.name}
+              href={item.href as any}
+              className={`text-sm font-semibold transition-opacity flex items-center gap-1.5 ${isActive ? "" : "hover:opacity-80"}`}
+              style={{
+                color: isActive ? "var(--color-terracotta)" : "var(--color-muted)",
+                fontFamily: "var(--font-heading)",
+                borderBottom: isActive ? "2px solid var(--color-terracotta)" : "none",
+                paddingBottom: isActive ? "6px" : "0",
+              }}
+            >
+              <Icon /> {item.name}
+            </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }
+

@@ -48,6 +48,8 @@
     "hasAccount": "Already have an account?",
     "signupFailed": "Could not create account. Email might be in use.",
     "loginFailed": "Account created, but automatic sign in failed. Please log in manually.",
+    "demoAdminBtn": "🔑 Try Demo Admin (Read-Only)",
+    "demoCustomerBtn": "🛒 Try Demo Customer",
     "serverError": "Something went wrong. Please try again."
   },
   "Cart": {
@@ -148,6 +150,8 @@
     "pendingDeletion": "Pending Deletion"
   },
   "Admin": {
+    "demoBannerTitle": "🔒 Demo Showcase Mode (Read-Only)",
+    "demoBannerDesc": "You are viewing the admin backoffice in read-only showcase mode. Data modifications are disabled.",
     "OrdersList": {
       "title": "Orders Awaiting Verification",
       "orderId": "Order ID",
