@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { redirect } from "next/navigation";
+import { redirect } from "@/i18n/routing";
 import { ReactNode } from "react";
 
 export default async function AdminLayout({
@@ -15,7 +15,7 @@ export default async function AdminLayout({
 
   if (!session || session.user.role !== "admin") {
     // Redirect to home if not logged in or not an admin
-    redirect(`/${locale}`);
+    redirect({ href: "/", locale });
   }
 
   return <>{children}</>;

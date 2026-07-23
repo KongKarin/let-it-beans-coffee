@@ -324,7 +324,7 @@ describe("Phase 7.5: Product Variants Checkout & Admin Tracking Workflow", () =>
       method: "POST",
       body: JSON.stringify({ variantId: variant500gId, quantity: 2 }),
     });
-    const resPost = await cartPOST(reqPost);
+    const resPost = await cartPOST(reqPost as any);
     expect(resPost.status).toBe(400);
     const bodyPost = await resPost.json();
     expect(bodyPost.message).toBe("Not enough stock available");
@@ -334,7 +334,7 @@ describe("Phase 7.5: Product Variants Checkout & Admin Tracking Workflow", () =>
       method: "POST",
       body: JSON.stringify({ variantId: variant500gId, quantity: 1 }),
     });
-    const resPostOk = await cartPOST(reqPostOk);
+    const resPostOk = await cartPOST(reqPostOk as any);
     expect(resPostOk.status).toBe(201);
   });
 
@@ -360,7 +360,7 @@ describe("Phase 7.5: Product Variants Checkout & Admin Tracking Workflow", () =>
       method: "PATCH",
       body: JSON.stringify({ quantity: 4 }),
     });
-    const resPatch = await cartPATCH(reqPatch, { params: Promise.resolve({ itemId }) });
+    const resPatch = await cartPATCH(reqPatch as any, { params: Promise.resolve({ itemId }) });
     expect(resPatch.status).toBe(400);
     const bodyPatch = await resPatch.json();
     expect(bodyPatch.message).toBe("Not enough stock available");
@@ -370,7 +370,7 @@ describe("Phase 7.5: Product Variants Checkout & Admin Tracking Workflow", () =>
       method: "PATCH",
       body: JSON.stringify({ quantity: 3 }),
     });
-    const resPatchOk = await cartPATCH(reqPatchOk, { params: Promise.resolve({ itemId }) });
+    const resPatchOk = await cartPATCH(reqPatchOk as any, { params: Promise.resolve({ itemId }) });
     expect(resPatchOk.status).toBe(200);
   });
 });
