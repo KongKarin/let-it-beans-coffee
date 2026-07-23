@@ -140,8 +140,8 @@ export default async function AdminCustomersPage({
 
                     // Calculate LTV
                     const ltv = customer.orders
-                      .filter(o => o.status !== "cancelled")
-                      .reduce((sum, o) => sum + o.totalAmount, 0);
+                      .filter((o: any) => o.status !== "cancelled")
+                      .reduce((sum: number, o: any) => sum + o.totalAmount, 0);
 
                     const isVip = ltv >= 2000; // Define VIP threshold as 2000 THB
                     const isPendingDeletion = customer.status === "pending_deletion";
@@ -154,7 +154,7 @@ export default async function AdminCustomersPage({
                               className="relative w-9 h-9 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0"
                               style={{
                                 backgroundColor: "var(--color-sand)",
-                                border: customer.orders.some(o => o.status === 'pending_verification')
+                                border: customer.orders.some((o: any) => o.status === 'pending_verification')
                                   ? "2px solid var(--color-terracotta)"
                                   : "none"
                               }}
