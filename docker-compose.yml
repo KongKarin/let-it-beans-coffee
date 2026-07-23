@@ -1,0 +1,42 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL:-postgresql://letitbeans:change_me_in_env@db:5432/letitbeans?schema=public}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-letitbeans}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change_me_in_env}
+      - POSTGRES_DB=${POSTGRES_DB:-letitbeans}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Port 5432 is kept internal within Docker network for security
+    restart: unless-stopped
+
+  db-backup:
+    image: postgres:15-alpine
+    volumes:
+      - ./backups:/backups
+      - ./docker/backup/entrypoint.sh:/entrypoint.sh
+    environment:
+      - PGHOST=db
+      - PGUSER=${POSTGRES_USER:-letitbeans}
+      - PGPASSWORD=${POSTGRES_PASSWORD:-change_me_in_env}
+      - PGDATABASE=${POSTGRES_DB:-letitbeans}
+    depends_on:
+      - db
+    entrypoint: /bin/sh -c "/entrypoint.sh"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

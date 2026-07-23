@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+
+/* ── Design Tokens ─────────────────────────────────────── */
+:root {
+  --color-espresso: #1C1512;
+  --color-cream: #FAF6EF;
+  --color-sand: #EFE6D8;
+  --color-terracotta: #A85F35;
+  --color-terracotta-light: #C1774A;
+  --color-ink: #2A211C;
+  --color-muted: #7D726D;
+  --color-lavender: #97A0CE;
+  --color-coral: #D98A6C;
+
+  --font-heading: var(--font-heading, 'Quicksand', sans-serif);
+  --font-body: var(--font-body, 'Inter', sans-serif);
+  --font-mono: var(--font-mono, 'IBM Plex Mono', monospace);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-ink);
+}
+
+/* ── Focus ring ────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+/* ── Utility classes ───────────────────────────────────── */
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.btn-primary {
+  background-color: var(--color-terracotta);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-terracotta-light);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-terracotta);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-terracotta);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background-color: rgba(168, 95, 53, 0.06);
+}
+
+.badge-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.badge-terracotta {
+  background: rgba(168, 95, 53, 0.10);
+  color: var(--color-terracotta);
+}
+
+.badge-lavender {
+  background: rgba(151, 160, 206, 0.12);
+  color: #5562a8;
+}
+
+.badge-coral {
+  background: rgba(217, 138, 108, 0.12);
+  color: #b5603c;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-sand);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.status-pending {
+  @apply px-3 py-1.5 rounded-full text-xs font-bold border bg-amber-100 text-amber-800 border-amber-200;
+}
+
+.status-confirmed {
+  @apply px-3 py-1.5 rounded-full text-xs font-bold border bg-blue-100 text-blue-800 border-blue-200;
+}
+
+.status-shipped {
+  @apply px-3 py-1.5 rounded-full text-xs font-bold border bg-green-100 text-green-800 border-green-200;
+}
+
+.status-cancelled {
+  @apply px-3 py-1.5 rounded-full text-xs font-bold border bg-red-100 text-red-800 border-red-200;
+}
+
+/* ── Custom Animations ─────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+.img-no-select {
+  user-select: none;
+  -webkit-user-drag: none;
+}
