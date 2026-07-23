@@ -53,7 +53,7 @@ export default async function AdminDashboardPage({
     orderBy: { createdAt: "asc" },
   });
 
-  const totalRevenue = recentOrders.reduce((sum, o) => sum + o.totalAmount, 0);
+  const totalRevenue = recentOrders.reduce((sum: number, o: any) => sum + o.totalAmount, 0);
   const totalOrders = recentOrders.length;
 
   // 2. Revenue Chart Data
