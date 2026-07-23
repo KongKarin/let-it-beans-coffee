@@ -37,7 +37,11 @@ export default function ProductDetailActions({ product }: { product: ProductWith
 
     setAdding(true);
     try {
-      await addToCart(selectedVariant.id, quantity);
+      const variantData = {
+        ...selectedVariant,
+        product,
+      };
+      await addToCart(selectedVariant.id, quantity, variantData);
       setQuantity(1);
     } catch (err) {
       console.error("Failed to add to cart:", err);

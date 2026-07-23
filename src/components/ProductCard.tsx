@@ -40,7 +40,11 @@ export default function ProductCard({ product, priority = false, simple = false 
 
     setAdding(true);
     try {
-      await addToCart(selectedVariant.id, quantity);
+      const variantData = {
+        ...selectedVariant,
+        product,
+      };
+      await addToCart(selectedVariant.id, quantity, variantData);
       setQuantity(1);
     } finally {
       setAdding(false);
