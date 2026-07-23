@@ -73,7 +73,7 @@ export default async function AdminProductsPage({
                     </td>
                   </tr>
                 ) : (
-                  products.map((product) => (
+                  products.map((product: any) => (
                     <tr key={product.id} className="hover:bg-slate-50/50 transition-colors">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-4">
@@ -87,14 +87,14 @@ export default async function AdminProductsPage({
                         </div>
                       </td>
                       {(() => {
-                        const prices = product.variants.map(v => v.price);
+                        const prices = product.variants.map((v: any) => v.price);
                         const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
                         const maxPrice = prices.length > 0 ? Math.max(...prices) : 0;
                         const priceString = minPrice === maxPrice 
                           ? `฿${minPrice.toFixed(0)}` 
                           : `฿${minPrice.toFixed(0)} - ฿${maxPrice.toFixed(0)}`;
 
-                        const totalStock = product.variants.reduce((sum, v) => sum + v.inventory, 0);
+                        const totalStock = product.variants.reduce((sum: number, v: any) => sum + v.inventory, 0);
 
                         return (
                           <>

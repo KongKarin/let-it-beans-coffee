@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "No expired orders found" });
     }
 
-    const cancelledOrderIds = [];
+    const cancelledOrderIds: string[] = [];
 
     // Process each expired order within a transaction
     for (const order of expiredOrders) {

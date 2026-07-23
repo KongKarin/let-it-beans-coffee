@@ -93,7 +93,7 @@ export default async function AdminOrderDetailPage({
               {t("orderSummary")}
             </h2>
             <ul role="list" className="divide-y divide-slate-200">
-              {order.items.map((item) => (
+              {order.items.map((item: any) => (
                 <li key={item.id} className="py-4 flex items-center justify-between">
                   <div className="flex items-center">
                     <div className="ml-3">
@@ -152,7 +152,7 @@ export default async function AdminOrderDetailPage({
             </h2>
             <div className="flow-root">
               <ul role="list" className="-mb-8">
-                {order.statusHistory.map((history, eventIdx) => (
+                {order.statusHistory.map((history: any, eventIdx: number) => (
                   <li key={history.id}>
                     <div className="relative pb-8">
                       {eventIdx !== order.statusHistory.length - 1 ? (

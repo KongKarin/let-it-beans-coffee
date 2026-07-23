@@ -135,7 +135,7 @@ export default function ProductForm({
           onChange={(e) => setRoast(e.target.value)}
           className="w-full border border-gray-300 rounded p-2 text-sm bg-white"
         >
-          {roastOptions.map((opt) => (
+          {roastOptions.map((opt: any) => (
             <option key={opt.value} value={opt.value}>
               {opt.en} / {opt.th}
             </option>

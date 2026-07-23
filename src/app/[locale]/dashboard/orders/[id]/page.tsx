@@ -185,7 +185,7 @@ export default async function OrderDetailPage({
                 {t("orderSummary")}
               </h3>
               <div className="divide-y divide-slate-100">
-                {order.items.map((item) => (
+                {order.items.map((item: any) => (
                   <div key={item.id} className="py-4 flex items-center gap-4">
                     {item.variant.product.imageUrl && (
                       <div className="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 border border-slate-100 bg-slate-50">

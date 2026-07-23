@@ -53,7 +53,7 @@ export default async function AdminDashboardPage({
     orderBy: { createdAt: "asc" },
   });
 
-  const totalRevenue = recentOrders.reduce((sum: number, o: any) => sum + o.totalAmount, 0);
+  const totalRevenue = recentOrders.reduce((sum: number, o: { totalAmount: number }) => sum + o.totalAmount, 0);
   const totalOrders = recentOrders.length;
 
   // 2. Revenue Chart Data
@@ -67,7 +67,7 @@ export default async function AdminDashboardPage({
       const dateStr = d.toLocaleDateString(locale, { month: 'short', year: '2-digit' });
       revenueMap[dateStr] = 0;
     }
-    recentOrders.forEach(order => {
+    recentOrders.forEach((order: { createdAt: Date, totalAmount: number }) => {
       const dateStr = order.createdAt.toLocaleDateString(locale, { month: 'short', year: '2-digit' });
       if (revenueMap[dateStr] !== undefined) {
         revenueMap[dateStr] += order.totalAmount;
@@ -81,7 +81,7 @@ export default async function AdminDashboardPage({
       const dateStr = d.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
       revenueMap[dateStr] = 0;
     }
-    recentOrders.forEach(order => {
+    recentOrders.forEach((order: { createdAt: Date, totalAmount: number }) => {
       const dateStr = order.createdAt.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
       if (revenueMap[dateStr] !== undefined) {
         revenueMap[dateStr] += order.totalAmount;
@@ -89,13 +89,13 @@ export default async function AdminDashboardPage({
     });
   }
 
-  const chartData = Object.keys(revenueMap).map(date => ({
+  const chartData = Object.keys(revenueMap).map((date: string) => ({
     date,
     revenue: revenueMap[date],
   }));
 
   // 3. Top 5 Products
-  const orderIds = recentOrders.map(o => o.id);
+  const orderIds = recentOrders.map((o: { id: string }) => o.id);
   
   let topProducts: any[] = [];
   if (orderIds.length > 0) {
@@ -115,14 +115,14 @@ export default async function AdminDashboardPage({
       take: 5
     });
 
-    const topVariantsIds = topVariantsRaw.map(v => v.variantId);
+    const topVariantsIds = topVariantsRaw.map((v: { variantId: string }) => v.variantId);
     const variantsData = await prisma.productVariant.findMany({
       where: { id: { in: topVariantsIds } },
       include: { product: true }
     });
 
-    topProducts = topVariantsRaw.map(tv => {
-      const v = variantsData.find(vd => vd.id === tv.variantId);
+    topProducts = topVariantsRaw.map((tv: any) => {
+      const v = variantsData.find((vd: any) => vd.id === tv.variantId);
       return {
         id: tv.variantId,
         nameEn: v?.product.name_en || 'Unknown',
@@ -136,7 +136,7 @@ export default async function AdminDashboardPage({
 
   // 4. Top 5 Buyers
   const buyerMap: Record<string, { totalSpent: number, orderCount: number }> = {};
-  recentOrders.forEach(o => {
+  recentOrders.forEach((o: { userId: string, totalAmount: number }) => {
     if (!buyerMap[o.userId]) {
       buyerMap[o.userId] = { totalSpent: 0, orderCount: 0 };
     }
@@ -154,11 +154,11 @@ export default async function AdminDashboardPage({
     select: { id: true, name: true, email: true, image: true, avatarUrl: true }
   });
 
-  const topBuyers = sortedBuyers.map(([id, stats]) => {
-    const user = buyersData.find(u => u.id === id);
+  const topBuyers = sortedBuyers.map(([id, stats]: [string, { totalSpent: number, orderCount: number }]) => {
+    const user = buyersData.find((u: { id: string }) => u.id === id);
     return {
       id,
-      name: user?.name || user?.email || 'Unknown User',
+      name: user?.name || 'Guest User',
       email: user?.email || '',
       image: user?.avatarUrl || user?.image || `https://ui-avatars.com/api/?name=${user?.name || 'U'}&background=random`,
       totalSpent: stats.totalSpent,

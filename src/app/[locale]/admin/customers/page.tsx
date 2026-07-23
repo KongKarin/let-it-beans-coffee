@@ -79,7 +79,7 @@ export default async function AdminCustomersPage({
 
         {/* ── Filter Tabs ──────────────────────── */}
         <div className="flex border-b border-gray-200 mb-6 gap-2 overflow-x-auto">
-          {tabs.map((tab) => {
+          {tabs.map((tab: any) => {
             const isActive = statusFilter === tab.value;
             return (
               <Link

@@ -239,7 +239,7 @@ export default function AdminCustomerDetailPage({
                 </p>
               ) : (
                 <div className="space-y-4">
-                  {customer.orders.map(order => {
+                  {customer.orders.map((order: any) => {
                     const isExpanded = expandedOrderId === order.id;
                     const date = new Date(order.createdAt).toLocaleDateString(locale, {
                       day: "2-digit", month: "short", year: "numeric",
@@ -279,7 +279,7 @@ export default function AdminCustomerDetailPage({
 
                             {/* Items */}
                             <div className="space-y-2 mb-4">
-                              {order.items.map(item => (
+                              {order.items.map((item: any) => (
                                 <div key={item.id} className="flex justify-between items-center text-sm">
                                   <div className="min-w-0">
                                     <span style={{ color: "var(--color-ink)" }} className="font-medium truncate block">{item.product?.name_en}</span>
