@@ -92,6 +92,7 @@ export default function HomePage() {
     <div style={{ backgroundColor: 'var(--color-cream)', color: 'var(--color-ink)' }}>
 
       {/* ── Hero ─────────────────────────────────────────── */}
+
       <section
         style={{ backgroundColor: 'var(--color-espresso)' }}
         className="relative overflow-hidden h-screen flex items-center"

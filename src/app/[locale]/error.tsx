@@ -53,11 +53,11 @@ export default function ErrorBoundary({
         <div className="flex flex-col sm:flex-row gap-3 w-full justify-center mt-2">
           <button
             onClick={() => reset()}
-            className="btn-primary text-sm whitespace-nowrap"
+            className="btn-primary justify-center text-sm whitespace-nowrap"
           >
             {t('tryAgain')}
           </button>
-          
+
           <Link href="/">
             <button className="btn-ghost text-sm whitespace-nowrap w-full sm:w-auto">
               {t('backHome')}
