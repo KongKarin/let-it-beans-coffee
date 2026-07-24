@@ -99,7 +99,7 @@ export default function HomePage() {
       >
         {/* Background texture with Parallax */}
         <div
-          className="absolute inset-0 opacity-50 bg-fixed bg-center bg-cover"
+          className="absolute inset-0 opacity-50 lg:bg-fixed bg-center bg-cover"
           style={{
             backgroundImage: `url("https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1440&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")`,
           }}
@@ -151,7 +151,7 @@ export default function HomePage() {
 
       {/* ── Feature Banner ───────────────────────────────── */}
       <section
-        className="relative overflow-hidden min-h-[50vh] flex items-center justify-center bg-fixed bg-center bg-cover"
+        className="relative overflow-hidden min-h-[50vh] flex items-center justify-center lg:bg-fixed bg-center bg-cover"
         style={{
           backgroundImage: `url("https://images.unsplash.com/photo-1607681034540-2c46cc71896d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")`,
         }}
