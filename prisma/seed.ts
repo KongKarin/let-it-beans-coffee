@@ -8,7 +8,7 @@ const seedProducts = [
     name_th: 'มณีพฤกษ์ เรด ฮันนี่',
     description_en: 'A premium single-origin coffee with a complex flavor profile, featuring honey sweetness and lively acidity.',
     description_th: 'กาแฟซิงเกิลออริจินเกรดพรีเมียมจากดอยมณีพฤกษ์ ให้ความหวานฉ่ำแบบผลไม้และความเปรี้ยวที่สดชื่นลงตัว',
-    imageUrl: 'https://res.cloudinary.com/jeh0l3hp/image/upload/v1784289997/let-it-beans-products/ic1lo2yescfwsre8jjyq.png',
+    imageUrl: 'https://res.cloudinary.com/jeh0l3hp/image/upload/v1784872240/let-it-beans-products/vjwnnop0bezxpytljm2s.png',
     origin_en: 'Nan, Thailand (1500 masl)',
     origin_th: 'น่าน, ประเทศไทย (1500 masl)',
     tasteNote_en: 'Fruity, Floral, Sour',
@@ -29,7 +29,7 @@ const seedProducts = [
     name_th: 'พะตะบอคี',
     description_en: 'An exceptional washed arabica coffee from Mae Hong Son, delivering a clean cup with complex nutty and cocoa tones.',
     description_th: 'กาแฟอาราบิก้าจากพะตะบอคี จังหวัดแม่ฮ่องสอน รสชาติสะอาดสะอ้านตามสไตล์ Washed Process มีกลิ่นอายถั่วคั่วและโกโก้',
-    imageUrl: 'https://res.cloudinary.com/jeh0l3hp/image/upload/v1784289998/let-it-beans-products/nrrifttwopsxkloagfhn.png',
+    imageUrl: 'https://res.cloudinary.com/jeh0l3hp/image/upload/v1784872243/let-it-beans-products/vdoa9o7xjw79ytb8w2c4.png',
     origin_en: 'Mae Hong Son, Thailand (1200 masl)',
     origin_th: 'แม่ฮ่องสอน, ประเทศไทย (1200 masl)',
     tasteNote_en: 'Sour, Nutty, Cocoa, Roasted',
@@ -50,7 +50,7 @@ const seedProducts = [
     name_th: 'ภูคา',
     description_en: 'A full-bodied natural process coffee from Nan Province, offering natural sweetness with distinct chocolate and sweet berry notes.',
     description_th: 'กาแฟโปรเซสแบบธรรมชาติจากเทือกเขาภูคา จังหวัดน่าน บอดี้แน่น รสสัมผัสหวานฉ่ำแบบผลไม้ตระกูลเบอร์รี่และรสโกโก้เข้มข้น',
-    imageUrl: 'https://res.cloudinary.com/jeh0l3hp/image/upload/v1784290000/let-it-beans-products/xuk4x9xwmpu0dfy2e491.png',
+    imageUrl: 'https://res.cloudinary.com/jeh0l3hp/image/upload/v1784872244/let-it-beans-products/i2i8uvrvc3sayrr2igng.png',
     origin_en: 'Nan, Thailand (1100 masl)',
     origin_th: 'น่าน, ประเทศไทย (1100 masl)',
     tasteNote_en: 'Cocoa, Sweet, Fruity',
@@ -71,7 +71,7 @@ const seedProducts = [
     name_th: 'ดูลาเปอร์',
     description_en: 'A dark, rich single-origin washed coffee from Mae Hong Son. Characterized by low acidity, full body, and rich herbal/sherry notes.',
     description_th: 'กาแฟดูลาเปอร์จากแม่ฮ่องสอน คั่วระดับเข้ม มีบอดี้ที่หนาแน่น รสสัมผัสโทนสมุนไพรและเหล้าเชอร์รี่ ความเปรี้ยวต่ำ',
-    imageUrl: 'https://res.cloudinary.com/jeh0l3hp/image/upload/v1784290001/let-it-beans-products/ucftbdhq1dhjxlvc5w8r.png',
+    imageUrl: 'https://res.cloudinary.com/jeh0l3hp/image/upload/v1784872246/let-it-beans-products/skd2qdasfa9edkvh2rno.png',
     origin_en: 'Mae Hong Son, Thailand (1200 masl)',
     origin_th: 'แม่ฮ่องสอน, ประเทศไทย (1200 masl)',
     tasteNote_en: 'Cocoa, Nutty, Sherry, Herbal',
@@ -145,3 +145,4 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+
