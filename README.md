@@ -4,7 +4,7 @@
 
 **🌟 Live Demo / ดูตัวอย่างเว็บไซต์จริง:** [https://let-it-beans.pla2taught.cloud/en](https://let-it-beans.pla2taught.cloud/en)
 
-<img src="./public/demo.webp" alt="Let It Beans Coffee Preview" width="100%" />
+<img src="https://res.cloudinary.com/jeh0l3hp/image/upload/v1785147882/demo_onobeh.webp" alt="Let It Beans Coffee Preview" width="100%" />
 
 ---
 
