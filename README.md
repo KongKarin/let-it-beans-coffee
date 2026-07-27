@@ -2,6 +2,10 @@
 
 [English](#english) | [ภาษาไทย](#ภาษาไทย)
 
+**🌟 Live Demo / ดูตัวอย่างเว็บไซต์จริง:** [https://let-it-beans.pla2taught.cloud/en](https://let-it-beans.pla2taught.cloud/en)
+
+<img src="./public/demo.webp" alt="Let It Beans Coffee Preview" width="100%" />
+
 ---
 
 <a name="english"></a>
